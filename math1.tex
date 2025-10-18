@@ -1,0 +1,312 @@
+\documentclass[CJKmath,10pt,a4paper]{exam-zh}
+\usepackage{siunitx}
+
+\examsetup{
+  page/size=a4paper,
+  paren/show-paren=true,
+  paren/show-answer=true,
+  fillin/show-answer=false,
+  solution/show-solution=show-stay,
+  solution/label-indentation=false
+}
+
+%万一有用呢？
+\makeatletter
+\tcbset{
+    common/.style={
+      fontupper=\itshape,
+      lower separated=true,
+      coltitle=black,
+      colback=gray!5,
+      boxrule=0.5pt,
+      fonttitle=\bfseries,
+      enhanced,
+      breakable,
+      top=8pt,
+      before skip=8pt,
+      attach boxed title to top left={yshift=-0.11in,xshift=0.15in},
+      boxed title style={
+      	boxrule=0pt,
+        colframe=white,
+        arc=0pt,
+        outer arc=0pt
+     	},
+      separator sign={.},
+      drop fuzzy shadow
+     },
+     litistyle/.style={  %例题风格
+     	common,
+      colframe=gray,%  
+      colback=gray!5,
+      colbacktitle=yellow, 
+      overlay unbroken and last={
+      \node[anchor=south east, outer sep=0pt] at (\linewidth-width,0) {\textcolor{black!60}{$\blacksquare$}};}
+		 },
+		 VIVID@title/.code n args={2}
+		      {
+		        \ifblank{#2}
+		          {\tcbset{title={\csname #1name\endcsname~\thetcbcounter}}}
+		          {\tcbset{title={\csname #1name\endcsname~\thetcbcounter\ (#2)}}}
+		      },
+}      
+  % define an internal control sequence \newbreakablebox for fancy mode's newtheorem
+  % #1 is the environment name, #2 is the prefix of label, #3 is the style
+  % style: thmstyle, defstyle, prostyle
+  % e.g. \newbreakablebox{theorem}{thm}{thmstyle}
+  % will define two environments: numbered ``theorem'' and no-numbered ``theorem*''
+  % WARNING FOR MULTILINGUAL: this cs will automatically find \theoremname's definition,
+  % WARNING FOR MULTILINGUAL: it should be defined in language settings.
+  \newcommand{\newbreakablebox}[3]{
+    \ifcsundef{#1name}{%
+      \ClassError{VIVIDbook}{%
+        \ #1name undefined, \MessageBreak
+        Please check in language setting
+      }{}
+    }{\relax}
+    \DeclareTColorBox[auto counter]{#1}{ g o t\label g }{
+        common,#3,
+        IfValueTF={##1}
+          {VIVID@title={#1}{##1}}
+          {
+            IfValueTF={##2}
+            {VIVID@title={#1}{##2}}
+            {VIVID@title={#1}{}}
+          },
+        IfValueT={##4}
+          {
+            IfBooleanTF={##3}
+              {label={##4}}
+              {VIVID@label={#2}{##4}}
+          }
+      }
+    \DeclareTColorBox{#1*}{ g o }{
+        common,#3,
+        IfValueTF={##1}
+          {VIVID@title={#1}{##1}}
+          {
+            IfValueTF={##2}
+            {VIVID@title={#1}{##2}}
+            {VIVID@title={#1}{}}
+          },
+      }
+  }
+  % define several environment 
+  % we define headers like \definitionname before
+  \newcommand{\litiname}{例题}
+  \newbreakablebox{liti}{def}{litistyle}
+\makeatother
+
+
+
+%%%marker环境
+\newtcolorbox{marker}[1][]{enhanced,before skip=2mm,
+	after skip=3mm,fontupper=\rmfamily,
+	boxrule=0.4pt,left=5mm,right=2mm,top=1mm,bottom=1mm,
+	colback=yellow!50,colframe=yellow!20!black,
+	sharp corners,rounded corners=southeast,
+	arc is angular,arc=3mm,underlay={%
+		\path[fill=tcbcolback!80!black] ([yshift=3mm]interior.south east)--++(-0.4,-0.1)--++(0.1,-0.2);
+		\path[draw=tcbcolframe,shorten <=-0.05mm,shorten >=-0.05mm] ([yshift=3mm]interior.south east)--++(-0.4,-0.1)--++(0.1,-0.2);
+		\path[fill=yellow!50!black,draw=none] (interior.south west) rectangle node[white]{\Huge\bfseries !} ([xshift=4mm]interior.north west);
+	},
+	drop fuzzy shadow,#1
+}
+
+\everymath{\displaystyle}
+
+\title{高一数学}
+
+\subject{数学（理科）}
+
+
+
+\begin{document}
+
+
+
+
+\section{%  
+选择题
+}
+%\begin{liti}
+%简单的测试 
+%\end{liti}
+\begin{question}
+已知集合 $A=\{ x|-3<x\leq4\}，B=\{ x|m<x<n\} ，若 A\cap B=\{ x|-3<x<-1\} 或 3<x<4 ，则集合 \{ x\in Z|m\leq x\leq n\}$ 的元素的个数为\paren
+
+\begin{choices}
+\item 16
+\item  30
+\item  31
+\item  32
+\end{choices}
+\end{question}
+
+\begin{question}
+已知集合 $A 满足 \{ x\in Z|\frac{4}{3-x}\in Z\} \subseteq A\subseteq \{ -3,-2,0,1,2,3,4\}$ ，则满足条件的集合 A 的个数为\paren
+
+\begin{choices}
+\item 16
+\item 15
+\item 8
+\item 7
+\end{choices}
+\end{question}
+
+\begin{question}
+下列说法正确的是\paren
+
+\begin{choices}
+\item $“ x>1 ”是“ \frac{1}{x}<1 ”的充要条件$
+\item $“ x\neq y ”是“ xy\neq0 ”的充分不必要条件$
+\item $命题“ \forall x>1,|x|>1 ”的否定是“ \exists x>1,|x|\leq1 ”$
+\item $命题“\exists x\in R,x^{2}-x+1=0 ”的否定是假命题$
+\end{choices}
+\end{question}
+%
+%
+\begin{question}
+已知 $\exists x>0 ，使得 \frac{4x^2+1}{x^{2}}-3m+m^{2}<0$ 成立，则实数 m 的取值范围是\paren
+
+\begin{choices}
+\item  $1\le m\le 2$ 
+\item  $1<m<2$ 
+\item  $m<1 或 m>2$
+\item  $0<m<3$
+\end{choices}
+\end{question}
+%
+\begin{question}
+已知 $a>0,b>0,4a+3b=1$ ，则 $t=\frac{1}{2a+b}+\frac{1}{a+b}$的取值范围是\paren
+%
+\begin{choices}
+\item  $3+2\sqrt{2}\leq t<6 $
+\item  $3+2\sqrt{2}\le t \le 6 $
+\item  $5\leq t<6 $
+\item  $5\leq t\leq 6 $
+\end{choices}
+\end{question}
+%
+\begin{question}
+已知函数 $y=f(x)$ 的定义域为 $[-2,4]$，则 $y=\frac{f(2x-2)}{\sqrt{x-2}}$ 的定义域为\paren
+
+\begin{choices}
+\item [1,2)
+\item [2,3)
+\item (2,4]
+\item (2,3]
+\end{choices}
+\end{question}
+%
+\begin{question}
+某装修公司需要用每米12元的铁管制成直角三角形的铁支架，其面积为 $1m^{2}$，做一个这样的支架最少约花（ $\sqrt{2}\approx1.41$ ，结果取整数）\paren
+
+\begin{choices}
+\item 36元
+\item 48元
+\item 58元
+\item 72元
+\end{choices}
+\end{question}
+%
+\begin{question}
+若$-1\leq a \leq b<2$，则 $a-3b$ 的取值范围是\paren
+\begin{choices}
+\item  $-5 \leq a-3b < 4$
+\item  $-5<a-3b<7$
+\item  $-7<a-3b<5$
+\item  $-7<a-3b\leq 2$ 
+\end{choices}
+\end{question}
+%
+\begin{question}
+若关于 x 的不等式 $x^2-4x+a\geq a^2$ 在 $1\le x\le 6$ 内有解，则$a$的取值范围为\paren
+
+\begin{choices}
+\item  $-2\le a \le 6$ 
+\item  $-3\le a \le 5$ 
+\item  $-1\le a \le 4$ 
+\item  $0\le a \le 6$  
+\end{choices}
+\end{question}
+%
+\begin{question}
+若正实数 a,b 满足 a+b=1 ，则 $a^{2}x+(3+\frac{1}{b})x-a=0$ 的根的最大值为\paren
+
+\begin{choices}
+\item  $\frac{-12+\sqrt{85}}{2}$
+\item  $\frac{-12-\sqrt{85}}{2}$
+\item  $\frac{-9+\sqrt{85}}{2}$
+\item  $\frac{-9-\sqrt{85}}{2}$
+\end{choices}
+\end{question}
+%
+\begin{question}
+已知集合 $A=\{x|0\leq x\leq a\}$，集合 $B=\{ x|m^2+5\le x \le m^2+6\}$，若命题“ $\exists m\in R,A\cap B\neq\varnothing$ ”为假命题，则实数 $a$ 的取值范围为\paren
+
+\begin{choices}
+\item  $\{ a|a<5\}$
+\item  $\{ a|a\leq6\}$
+\item  $\{ a|5\leq a\leq6\}$
+\item  $\{ a|0\leq a\leq6\}$
+\end{choices}
+\end{question}
+
+\begin{question}
+已知函数 $f(x) 的定义域为 R ， f(x+y)=f(x)+f(y) ，且 f(1)=1 ，则 f(2026)= $\paren
+
+\begin{choices}
+\item 0
+\item 2024
+\item 2025
+\item 2026
+\end{choices}
+\end{question}
+
+\begin{question}
+已知函数 $y=x^{2}+ax+b(a>0)$ 有且只有一个零点，则下列结论正确的是\paren
+\begin{choices}
+\item  $a^{2}-b^{2}\le 4 $
+\item  $a^{2}+\frac{4}{b}$ 的最小值为8
+\item 若不等式$x^{2}+ax-b<0$的解集为$\{x|x_1<x<x_2\}(x_1<x_2)$，则$x_1\cdot x_2>0$
+\item 若不等式$x^{2}+ax-b<c$的解集为$\{x|x_1<x<x_2\}(x_1<x_2)$，且$|x_1- x_2|=4$，则$c=4$
+\end{choices}
+\end{question}
+%未完成
+\begin{question}
+设 a>0,b>0 ，则下列结论正确的是\paren
+\begin{choices}
+\item  $(a + 2b)\left(\frac{1}{a}+\frac{2}{b}\right)\geq 10$
+\item  $\frac{b^2}{a}+\frac{a^2}{b}\geq a+b$
+\item  $a^2+b^2\geq2(a + b + 1)$
+\item  $\frac{a^2+b^2}{a + b}\geq\sqrt{ab}$
+\end{choices}
+\end{question}
+%15. 下列各组函数中，两个函数不是同一函数的有（）
+%A.  f(x)=\sqrt{x - 1} 和 g(x)=\sqrt{x + 1}\cdot\sqrt{x - 1}   B.  f(x)=|x| 和 g(x)=(\sqrt{x})^2 
+%C.  f(x)=\begin{cases}1,x\neq0\\0,x = 0\end{cases} 和 g(x)=\begin{cases}1,x\geq0\\-1,x<0\end{cases}   D.  f(x)=x\sqrt{x} 和 g(x)=\sqrt{x^3} 
+%16. 若实数 a 使关于 x 的分式方程\frac{x + 2}{x - 1}+\frac{a}{1 - x}=4的解为正数，且使关于 y 的不等式组\begin{cases}\frac{y + 2}{3}-\frac{y}{2}>1\\\frac{y - a}{2}\leq0\end{cases}的解集为 y<-2 ，则符合条件的整数 a 的值可以为（）
+%A. -2  B. 0  C. 3  D. 4
+%17. 设集合 X 是实数 R 的子集，如果点 x_0\in R 满足对任意的 \omega>0 ，存在 x\in X 使得 0<|x - x_0|<\omega ，那么称 x_0 为集合 X 的聚点.用 Z 表示整数集，下列四个选项中，以 0 为聚点的集合是（）
+%A. \left\{\frac{n}{n + 1}\mid n\in Z,n\geq0\right\}  B. \{x|x\neq0\}  C. \left\{\frac{1}{n}\mid n\in Z,n\neq0\right\}  D. 整数集 Z 
+%18. 已知集合 A=\{x_1,x_2,\cdots,x_n\},n\in N^*,n>2 ，若对任意 x\in A,y\in A 都有 x + y\in A 或 x - y\in A ，则称集合 A 具有相关关系，下列结论正确的是（）
+%A. 集合\{-1,1,2\}不具有相关关系  B. 集合\{-1,0,1,2\}具有相关关系
+%C. 若集合\{1,a,b\}具有相关关系，则 a + b=1   D. 若集合\{1,a,b\}具有相关关系，则 a^2 + b^2=2 
+%19. 若集合\{x|x^2 + px - 8=0\}=\{q\}，则 p + q 的值可以为（）
+%A. -3  B. -2  C. \frac{17}{2}  D. \frac{1}{4}
+%20. 已知实数 m,n,p ，且 m>n,m - n - 2m^2=0,m + n - 4n^2+p=0 ，则下列结论正确的是（）
+%A.  r>m   B.  p>m   C.  p<n   D.  n<p 
+%填空题
+%
+%21. 设 p 实数 x,y 满足 x>2 且 y\geq1 ； q 实数 x,y 满足 x + y>3 ，则 p 是 q 的______条件.
+%
+%22. 已知集合 A=\{(x,y)|x + y=2,x\in N,y\in N\} ，用列举法表示 A 为______.
+%
+%23. 已知集合 A=\{x|0<x<3\},B=\left\{x\mid\frac{1}{2}\leq x\leq\frac{3}{2}\right\},C=\{x|k\leq x<k + 2\} ，若 A\cap C=\varnothing,A\cup C\supseteq B ，则实数 k 的取值范围为______.
+%
+%24. “等式\sqrt{(x - 2)^2+(y + 3)^2}=0成立”是“等式(x - 2)(y + 3)=0成立”的______条件.
+%
+%25. 若存在正实数 x_1,x_2(x_1>x_2) 使不等式\sqrt{x_1}-\sqrt{x_2}<k\sqrt{x_1 - x_2}恒成立，则 k 的取值范围是______.
+%
+%26. 已知正实数 x,y 满足 x + 2y=2 ，则 x^2 + 4y^2 的最小值为______.
+\end{document}
